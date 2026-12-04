@@ -3,14 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bb2ws3v73v7" path="res://art/playerGrey_up1.png" id="1_hqtel"]
 [ext_resource type="Script" uid="uid://d21juul8b7bjk" path="res://player.gd" id="1_sweqy"]
 [ext_resource type="Texture2D" uid="uid://bson5j0meswes" path="res://art/playerGrey_up2.png" id="2_sweqy"]
-[ext_resource type="Texture2D" uid="uid://brrk6y86hnhbr" path="res://assets/player/player_body_1.svg" id="4_nvl01"]
-[ext_resource type="Texture2D" uid="uid://wnnuggk2gypx" path="res://assets/player/player_body_2.svg" id="5_ivps1"]
-[ext_resource type="Texture2D" uid="uid://dt6xlgak1s4x" path="res://assets/player/player_body_3.svg" id="6_urp6f"]
-[ext_resource type="Texture2D" uid="uid://bu4m43tah7cv3" path="res://assets/player/player_body_4.svg" id="7_bwjto"]
-[ext_resource type="Texture2D" uid="uid://8wp8yacgtt1q" path="res://assets/player/player_body_5.svg" id="8_606se"]
-[ext_resource type="Texture2D" uid="uid://c4psb6p5gl7o" path="res://assets/player/player_body_6.svg" id="9_u1c27"]
-[ext_resource type="Texture2D" uid="uid://g5t3ofivtvem" path="res://assets/player/player_body_7.svg" id="10_op7ga"]
-[ext_resource type="Texture2D" uid="uid://j8tp77us8jkt" path="res://assets/player/player_body_8.svg" id="11_q13i1"]
+[ext_resource type="Texture2D" uid="uid://b8dlmu4fh2ay2" path="res://assets/player/player_body.svg" id="4_hqtel"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
@@ -27,28 +20,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_nvl01")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5_ivps1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_urp6f")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_bwjto")
-}, {
-"duration": 1.0,
-"texture": ExtResource("8_606se")
-}, {
-"duration": 1.0,
-"texture": ExtResource("9_u1c27")
-}, {
-"duration": 1.0,
-"texture": ExtResource("10_op7ga")
-}, {
-"duration": 1.0,
-"texture": ExtResource("11_q13i1")
+"texture": ExtResource("4_hqtel")
 }],
 "loop": 1,
 "name": &"walk",
@@ -66,7 +38,8 @@ script = ExtResource("1_sweqy")
 scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"walk"
-speed_scale = 3.5
+frame_progress = 0.13024713
+speed_scale = 4.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1679981564]
 scale = Vector2(0.5, 0.5)
