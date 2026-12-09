@@ -2,18 +2,33 @@
 
 [ext_resource type="Texture2D" uid="uid://dk802chwsuh73" path="res://assets/player/triangulo.svg" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://bpqbv6xycfdip" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://1408q4mv3n0d" path="res://assets/player/triangulo90.svg" id="3_i3pqv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(73.78125, 178.03445)
 
 [node name="Player" type="CharacterBody2D" unique_id=2046260225]
 rotation = -6.2831855
 motion_mode = 1
 script = ExtResource("1_onrkg")
 
-[node name="Triangulo" type="Sprite2D" parent="." unique_id=79580588]
+[node name="Triangle" type="Sprite2D" parent="." unique_id=79580588]
 position = Vector2(100, 87)
 texture = ExtResource("1_4flbx")
 offset = Vector2(-100, -87)
 
-[node name="HitbotTriangulo" type="CollisionPolygon2D" parent="." unique_id=730666985]
+[node name="HitboxTriangle" type="CollisionPolygon2D" parent="." unique_id=730666985]
 polygon = PackedVector2Array(-0.41829026, -86.846924, -99.508804, 86.400024, 100.29189, 85.597046)
 
-[node name="Triangulo90" type="Sprite2D" parent="." unique_id=371554742]
+[node name="Triangle90" type="Sprite2D" parent="." unique_id=371554742]
+top_level = true
+texture = ExtResource("3_i3pqv")
+centered = false
+offset = Vector2(-5, -5)
+
+[node name="HitboxTriangle90" type="CollisionShape2D" parent="." unique_id=785074189]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Arista" type="Line2D" parent="." unique_id=141338949]
+points = PackedVector2Array(0, 0, 70, 0)
+width = 4.0
