@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://ducc0ugo53wkw"]
+
+[sub_resource type="GDScript" id="GDScript_0rwas"]
+script/source = "extends CharacterBody2D
+
+var _velocidad: float = 100.0
+
+func _physics_process(delta):
+	
+	
+	if Input.is_action_pressed(\"move_left\"):
+		velocity.x = _velocidad
+		$AnimatedSprite2D.play(\"walk\")
+		position.x += 2
+	elif Input.is_action_pressed(\"move_right\"):
+		velocity.x = -_velocidad
+		$AnimatedSprite2D.play_backwards(\"walk\")
+		position.x += -2
+	else:
+		$AnimatedSprite2D.play(\"idle\")
+		velocity.x = 0
+	move_and_slide()
+
+	
+"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xhfnw"]
+load_path = "res://.godot/imported/player_body.png-f0b0dd36694469e41ed0f48ef02cf860.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kpjcp"]
+atlas = SubResource("CompressedTexture2D_xhfnw")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e80uo"]
+atlas = SubResource("CompressedTexture2D_xhfnw")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cxr5p"]
+atlas = SubResource("CompressedTexture2D_xhfnw")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tdg3f"]
+atlas = SubResource("CompressedTexture2D_xhfnw")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dtqjt"]
+atlas = SubResource("CompressedTexture2D_xhfnw")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ncpa"]
+atlas = SubResource("CompressedTexture2D_xhfnw")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wi0c6"]
+atlas = SubResource("CompressedTexture2D_xhfnw")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hp6x6"]
+atlas = SubResource("CompressedTexture2D_xhfnw")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3tkgg"]
+atlas = SubResource("CompressedTexture2D_xhfnw")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kpjcp")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e80uo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cxr5p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tdg3f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dtqjt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ncpa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wi0c6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hp6x6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3tkgg")
+}],
+"loop": 0,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 34.477867
+
+[node name="Player" type="CharacterBody2D" unique_id=1894291046]
+motion_mode = 1
+script = SubResource("GDScript_0rwas")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=861786889]
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+animation = &"walk"
+frame = 7
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=798625526]
+shape = SubResource("CircleShape2D_g4v7s")
