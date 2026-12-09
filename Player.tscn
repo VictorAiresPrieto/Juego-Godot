@@ -1,53 +1,19 @@
 [gd_scene format=3 uid="uid://ducc0ugo53wkw"]
 
-[ext_resource type="Texture2D" uid="uid://bqgbvm2s2b3g4" path="res://assets/player/triangulo.svg" id="1_4flbx"]
-
-[sub_resource type="Animation" id="Animation_onrkg"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-
-[sub_resource type="Animation" id="Animation_i3pqv"]
-resource_name = "triangle rotating"
-length = 2.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1, 2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0.0, 1.0471976, 2.0943952]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_hqtel"]
-_data = {
-&"RESET": SubResource("Animation_onrkg"),
-&"triangle rotating": SubResource("Animation_i3pqv")
-}
+[ext_resource type="Texture2D" uid="uid://dk802chwsuh73" path="res://assets/player/triangulo.svg" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://bpqbv6xycfdip" path="res://player.gd" id="1_onrkg"]
 
 [node name="Player" type="CharacterBody2D" unique_id=2046260225]
+rotation = -6.2831855
+motion_mode = 1
+script = ExtResource("1_onrkg")
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1373312685]
-polygon = PackedVector2Array(-0.024658203, -87.065414, -100.01099, 86.04666, 100.66264, 86.269714)
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=79580588]
+[node name="Triangulo" type="Sprite2D" parent="." unique_id=79580588]
 position = Vector2(100, 87)
 texture = ExtResource("1_4flbx")
 offset = Vector2(-100, -87)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=922442572]
-libraries/ = SubResource("AnimationLibrary_hqtel")
+[node name="HitbotTriangulo" type="CollisionPolygon2D" parent="." unique_id=730666985]
+polygon = PackedVector2Array(-0.41829026, -86.846924, -99.508804, 86.400024, 100.29189, 85.597046)
+
+[node name="Triangulo90" type="Sprite2D" parent="." unique_id=371554742]
