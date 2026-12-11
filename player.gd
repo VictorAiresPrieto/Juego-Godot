@@ -14,10 +14,8 @@ var angle := 0.0
 var rolling := false
 var dir := 0
 
-
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
-
 
 func _physics_process(delta: float) -> void:
 	#If move_right is True -> int(True) == 1 else == 0, 
