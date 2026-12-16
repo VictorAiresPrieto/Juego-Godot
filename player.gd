@@ -37,6 +37,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			mode = 0
 			return
+			
 	if mode == 1:
 		side_ways(input.x, delta)
 	elif mode == 2:
