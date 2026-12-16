@@ -32,12 +32,15 @@ func _physics_process(delta: float) -> void:
 			mode = 1
 			_start_roll_sideways(input.x)
 		elif input.x == 0 and input.y != 0:
-			up_down(input.y, delta)
+			_start_roll_up_down(input.y)
+			mode = 2
 		else:
 			mode = 0
 			return
 	if mode == 1:
 		side_ways(input.x, delta)
+	elif mode == 2:
+		up_down(input.y, delta)
 
 func up_down(y, delta) -> void:
 	_start_roll_up_down(y)
